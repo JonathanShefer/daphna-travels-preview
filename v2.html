@@ -743,7 +743,7 @@ document.addEventListener("submit", function(e){
 window.addEventListener("hashchange", route);
 route();
 // an open page that is older than the published one reloads itself once, so nobody keeps reading an old version
-fetch("version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(v){
+Promise.resolve({ok: false}).then(function(r){ return r.ok ? r.json() : null; }).then(function(v){
   if (!v || v.build === D.build) return;
   var key = "dt-reloaded-" + v.build, done = false;
   try { done = sessionStorage.getItem(key) === "1"; sessionStorage.setItem(key, "1"); } catch (e) { done = true; }
